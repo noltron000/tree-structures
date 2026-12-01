@@ -1,3 +1,5 @@
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
+
 # Tree Structures
 > Hello! Welcome to my tree structures project.
 > This module was a labor of love, as part of a project to create my own turn tracker for a game.
