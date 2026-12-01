@@ -1,7 +1,5 @@
 {
 	"name": "@noltron000/tree-structures",
-	"private": false,
-	"license": "MIT",
 	"version": "0.0.3",
 	"description": "A suite of tree-structured data classes.",
 	"keywords": [
@@ -12,6 +10,8 @@
 		"data structure",
 		"data structures"
 	],
+	"private": false,
+	"license": "MIT",
 	"homepage": "https://github.com/noltron000/tree-structures#readme",
 	"repository": {
 		"type": "git",
@@ -35,7 +35,10 @@
 	],
 	"type": "module",
 	"main": "./build/index.mjs",
-	"files": ["build"],
+	"exports": {
+		"types": "./build/index.d.mts",
+		"import": "./build/index.mjs"
+	},
 	"imports": {
 		"#*": {
 			"development": "./source/*/index.mts",
@@ -50,17 +53,16 @@
 			"default": "./build/*.d.mts"
 		}
 	},
-	"exports": {
-		"types": "./build/index.d.mts",
-		"import": "./build/index.mjs"
-	},
+	"files": [
+		"build"
+	],
 	"scripts": {
 		"start": "node --conditions=development --import=tsx ./source/index.mts",
 		"typecheck": "tsc --noEmit",
 		"build": "tsc -p tsconfig.build.json",
 		"prepublishOnly": "yarn build"
 	},
-	"dependencies": { },
+	"dependencies": {},
 	"devDependencies": {
 		"@types/node": "^26.6",
 		"node": "^26.12",
